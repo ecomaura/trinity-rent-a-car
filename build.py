@@ -4,7 +4,7 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
 EMAIL = "info@example.com"       # replace with the real address
@@ -75,9 +75,31 @@ CITIES = ["Mumbai", "Delhi", "Pune", "Bengaluru", "Hyderabad", "Chennai", "Ahmed
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("fleet.html", "Our Fleet"), ("services.html", "Services"),
        ("presence.html", "Our Presence"), ("contact.html", "Contact")]
 
+PHOTO_IDS = {
+    "executive car": 164634,
+    "premium car": 5800943,
+    "luxury car": 3024008,
+    "suv & muv car": 3024008,
+    "vans & coaches car": 26919330,
+    "airport transfers": 26919330,
+    "business travel": 4001508,
+    "car rentals": 164634,
+    "luxury coach tours": 15433376,
+    "domestic & inbound tours": 12823666,
+    "conferences & event travel": 3856436,
+}
+def photo_url(alt):
+    key = alt.lower().replace(" placeholder", "").strip()
+    photo_id = PHOTO_IDS.get(key)
+    if not photo_id:
+        return "assets/img/placeholder.svg"
+    return f"https://images.pexels.com/photos/{photo_id}/pexels-photo-{photo_id}.jpeg?auto=compress&cs=tinysrgb&w=1600"
+
 def img(alt, w=800, h=500, eager=False):
     ld = "" if eager else ' loading="lazy"'
-    return f'<img src="assets/img/placeholder.svg" alt="{alt}" width="{w}" height="{h}"{ld} decoding="async">'
+    src = photo_url(alt)
+    alt_text = alt.replace(" placeholder", "") + (" (illustrative stock photo)" if src.startswith("https://") else "")
+    return f'<img src="{src}" alt="{alt_text}" width="{w}" height="{h}"{ld} decoding="async">'
 
 def city_opts():
     return '<option value="">Pickup City</option>' + "".join(f'<option>{c}</option>' for c in CITIES) + "<option>Other city</option>"
