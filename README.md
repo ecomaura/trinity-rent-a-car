@@ -6,4 +6,4 @@ Static multi-page site (HTML, CSS, vanilla JS). Pages: Home, About, Fleet, Servi
 - **Release version:** bump `VERSION` in `build.py` and rebuild. It cache-busts the CSS, JS and logo links on every page.
 - **WhatsApp number, email:** `WA_NUM`, `PHONE_DISPLAY`, `EMAIL` at the top of `build.py`.
 - **Images:** every image is a placeholder. Replace `assets/img/placeholder.svg` usages with real photos, and swap `assets/img/hero-bg.svg` (used as the hero background via CSS) with a real hero photo.
-- Testimonials and the contact email are sample content: replace before launch.
+- Content comes from the Trinity company profile deck (company, fleet, services, commitments, presence, contact).

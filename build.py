@@ -4,10 +4,13 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
-EMAIL = "info@example.com"       # replace with the real address
+EMAIL = "trintyrac@gmail.com"
+PHONE2 = "022-31413830"
+ADDRESS = "B-301, X-32, Mahavir Darshan Co-op. Hsg. Ltd, Shanti Park, Near Gokul Village, Mira Road (East), Thane District, Pin 401107, Maharashtra, India"
+TAG = "We make Indian car rentals affordable, reliable and easy to book."
 YEAR = datetime.date.today().year
 V = f"?v={VERSION}"
 
@@ -49,44 +52,55 @@ def ic(name, cls=""):
 def wa(msg=""):
     return f"https://wa.me/{WA_NUM}?text={quote(msg)}"
 
-# ---------- data ----------
+# ---------- data (content from the company profile deck) ----------
 FLEET = [
- dict(slug="executive", name="Executive", desc="Ideal for daily travel & city rides.", models="Maruti Dzire, Toyota Etios", seats="4 passengers", bags="2 bags"),
- dict(slug="premium", name="Premium", desc="Comfort and style for business travel.", models="Toyota Corolla, Toyota Camry", seats="4 passengers", bags="3 bags"),
- dict(slug="luxury", name="Luxury", desc="Premium travel with best-in-class comfort.", models="Mercedes E & S Class, BMW", seats="3 passengers", bags="3 bags"),
- dict(slug="suv-muv", name="SUV & MUV", desc="Spacious and versatile for group travel.", models="Innova Deluxe, Toyota Crysta, Kia Carnival", seats="6–7 passengers", bags="4 bags"),
- dict(slug="coach", name="Vans & Coaches", desc="Shared journeys for teams, delegates and tour groups.", models="Tempo Traveller, mini and full-size coaches", seats="12+ passengers", bags="Luggage hold"),
+ dict(slug="mid-segment", name="Mid Segment", desc="Ideal for daily travel & city rides.", models="Maruti Dzire, Toyota Etios"),
+ dict(slug="premium", name="Premium", desc="Comfort and style for business travel.", models="Toyota Corolla, Toyota Camry"),
+ dict(slug="luxury", name="Luxury", desc="Premium travel with best-in-class comfort.", models="Mercedes E &amp; S Class, BMW, Audi"),
+ dict(slug="suv-muv", name="MUV / SUV", desc="Spacious and versatile for group travel. 4-wheel drives available.", models="Innova Deluxe, Toyota Crysta, Kia Carnival"),
+ dict(slug="coach", name="Coaches", desc="Group travel for tours, conferences and delegations.", models="Luxury coaches, subject to availability"),
 ]
 SERVICES = [
- ("airport", "plane", "Airport Transfers", "Punctual pick-ups and drops with a chauffeur who tracks your flight.",
-  ["Meet-and-greet with name board", "Flight tracking for delays and early arrivals", "Fixed, transparent quotes"]),
- ("business", "briefcase", "Business Travel", "Daily, weekly and monthly rentals for teams, executives and visiting guests.",
-  ["Dedicated account manager", "Consolidated monthly billing", "Reliable chauffeurs for regular routes"]),
- ("rentals", "car", "Car Rentals", "Chauffeur-driven cars for local runs, outstation trips and multi-day travel.",
-  ["Local, outstation and multi-day plans", "Choose from Executive to Luxury", "One driver for the whole trip on request"]),
- ("coach", "bus", "Luxury Coach Tours", "Comfortable coaches and vans for group travel, offsites and pilgrimages.",
-  ["Vans and coaches for 12+ guests", "Experienced long-distance drivers", "Route and halt planning"]),
- ("tours", "sign", "Domestic & Inbound Tours", "Planned itineraries and ground transport for visitors exploring India.",
-  ["Custom multi-city itineraries", "Ground handling for international guests", "Assistance from arrival to departure"]),
- ("events", "users", "Conferences & Event Travel", "Fleet coordination for delegates, weddings, launches and corporate events.",
-  ["Shuttle plans for large groups", "On-ground coordinator", "Branded and VIP movement"]),
+ ("airport", "plane", "Airport Transfers", "Reliable pick-ups and drops by uniformed, professionally trained chauffeurs.",
+  ["Strict guidelines to report for duty on time", "Chauffeurs equipped with mobiles", "Fluent English-speaking chauffeurs on request"]),
+ ("local", "pin", "Local Trips", "Chauffeur-driven cars for city travel, meetings and everyday business needs.",
+  ["Mid Segment to Luxury cars", "Chauffeurs conversant with prominent destinations", "A pricing philosophy of no surprises or hidden costs"]),
+ ("outstation", "route", "Outstation Trips", "Comfortable chauffeur-driven travel between cities.",
+  ["Well-maintained vehicles for a safe, comfortable ride", "Chauffeurs trained and familiar with prominent destinations", "4-wheel drives available in the SUV range"]),
+ ("meetings", "calendar", "Meeting Itinerary Assistance", "Ground transport arranged around your meeting schedule.",
+  ["Cars planned to match your itinerary", "24-hour online service, 365 days a year", "No charges for amendments"]),
+ ("business", "briefcase", "Business Travel", "Corporate tariffs designed for a long-lasting relationship.",
+  ["Reasonable, transparent pricing", "Prestige cars with uniformed chauffeurs", "Air tickets and hotels through Sapphire Travel Solution LLP"]),
+ ("rentals", "car", "Car Rentals", "Chauffeur-driven rentals across Mid Segment, Premium, Luxury and MUV/SUV categories.",
+  ["A fleet of over 50 cars", "Cars on rental in Asia and Europe, subject to availability", "Best negotiated, guaranteed low rental rates"]),
+ ("coach", "bus", "Luxury Coach Tours", "Coaches for groups, tours and delegations.",
+  ["Coaches included in our fleet", "Uniformed, professionally trained chauffeurs", "Special coordination for large requirements"]),
+ ("tours", "sign", "Domestic & Inbound Tours", "Ground transport for visitors and teams travelling across India.",
+  ["Chauffeurs conversant with prominent destinations", "English-speaking chauffeurs on request", "One-stop shop for cars, flights and hotels"]),
+ ("events", "users", "Conferences & Event Management", "Special coordination and systems for conferences and delegations.",
+  ["Fleet planning for large requirements", "Instantaneous booking", "Friendly, professional customer service staff"]),
 ]
-CITIES = ["Mumbai", "Delhi", "Pune", "Bengaluru", "Hyderabad", "Chennai", "Ahmedabad", "Kolkata", "Goa", "Kochi"]
+GROUP_SPLIT = 4  # first 4 = "Our Services", the rest = "Our Activities"
+CITIES = ["Mumbai", "Delhi", "Pune", "Kolkata", "Chennai", "Bangalore", "Hyderabad", "Ahmedabad", "Goa", "Kochi"]
+TIER2 = ["Noida", "Raipur", "Indore", "Bhubaneswar", "Nagpur", "Nasik", "Kolhapur", "Aurangabad", "Surat", "Bharuch", "Baroda", "Rajkot", "Jamnagar", "Lucknow", "Varanasi", "Patna", "Guwahati", "Shimla", "Ratnagiri", "Mangalore", "Vizag", "Belgaum", "Madurai", "Pondicherry", "Rajahmundry", "Hubli", "Trivandrum", "Tirupati", "Calicut", "Coimbatore", "Jabalpur", "Dharwad", "Ranchi", "Udaipur", "Jaipur", "Jammu"]
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("fleet.html", "Our Fleet"), ("services.html", "Services"),
        ("presence.html", "Our Presence"), ("contact.html", "Contact")]
 
 PHOTO_IDS = {
-    "executive car": 164634,
+    "mid segment car": 164634,
     "premium car": 5800943,
     "luxury car": 3024008,
-    "suv & muv car": 3024008,
-    "vans & coaches car": 26919330,
+    "muv / suv car": 3024008,
+    "coaches car": 26919330,
     "airport transfers": 26919330,
+    "local trips": 164634,
+    "outstation trips": 5800943,
+    "meeting itinerary assistance": 3856436,
     "business travel": 4001508,
     "car rentals": 164634,
     "luxury coach tours": 15433376,
     "domestic & inbound tours": 12823666,
-    "conferences & event travel": 3856436,
+    "conferences & event management": 3856436,
 }
 def photo_url(alt):
     key = alt.lower().replace(" placeholder", "").strip()
@@ -102,10 +116,13 @@ def img(alt, w=800, h=500, eager=False):
     return f'<img src="{src}" alt="{alt_text}" width="{w}" height="{h}"{ld} decoding="async">'
 
 def city_opts():
-    return '<option value="">Pickup City</option>' + "".join(f'<option>{c}</option>' for c in CITIES) + "<option>Other city</option>"
+    return '<option value="">Pickup City</option>' + "".join(f'<option>{c}</option>' for c in CITIES + TIER2) + "<option>Other city</option>"
 
 def svc_opts():
-    return '<option value="">Service Type</option>' + "".join(f"<option>{s[2]}</option>" for s in SERVICES)
+    return '<option value="">Service Type</option>' + "".join(f"<option>{s[2].replace(' &', ' and')}</option>" for s in SERVICES)
+
+def amp(t):
+    return t.replace(" & ", " &amp; ")
 
 # ---------- shared chrome ----------
 def header(active):
@@ -113,7 +130,7 @@ def header(active):
     for href, label in NAV:
         on = ' class="on"' if href == active else ""
         if label == "Services":
-            dd = "".join(f'<a href="services.html#{s[0]}">{ic(s[1])}{s[2]}</a>' for s in SERVICES)
+            dd = "".join(f'<a href="services.html#{s[0]}">{ic(s[1])}{amp(s[2])}</a>' for s in SERVICES)
             items.append(f'<li><button class="dd-btn{" on" if active == href else ""}" aria-expanded="false" aria-haspopup="true">Services {ic("down")}</button><div class="dd">{dd}</div></li>')
         else:
             items.append(f'<li><a href="{href}"{on}{" aria-current=page" if href == active else ""}>{label}</a></li>')
@@ -126,14 +143,14 @@ def header(active):
 
 def footer():
     q = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)
-    s = "".join(f'<li><a href="services.html#{x[0]}">{x[2]}</a></li>' for x in SERVICES[:5])
+    s = "".join(f'<li><a href="services.html#{x[0]}">{amp(x[2])}</a></li>' for x in SERVICES[4:9])
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-g">
-<div><img class="fl" src="assets/img/logo.svg{V}" alt="Trinity Rent A Car" width="176" height="60" loading="lazy"><p>Corporate car rentals and chauffeur-driven travel across India. Headquartered in Mumbai.</p>
+<div><img class="fl" src="assets/img/logo.svg{V}" alt="Trinity Rent A Car" width="176" height="60" loading="lazy"><p>{TAG}</p>
 <a class="btn btn-wa btn-sm" href="{wa("Hello Trinity Rent A Car, I would like to know more.")}" target="_blank" rel="noopener">{ic("wa")}Chat on WhatsApp</a></div>
 <div><h4>Company</h4><ul>{q}</ul></div>
 <div><h4>Services</h4><ul>{s}</ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Mumbai, Maharashtra, India</li><li>Booking support 24/7</li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a></li><li><a href="tel:+912231413830">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
 </div>
 <div class="ftr-b"><span>© {YEAR} Trinity Rent A Car. All rights reserved.</span><span>Version {VERSION}</span></div>
 </div></footer>
@@ -187,12 +204,16 @@ def faq(items):
     return '<div class="faq" data-stagger>' + "".join(
         f'<details class="rv"><summary>{q}{ic("down")}</summary><div>{a}</div></details>' for q, a in items) + "</div>"
 
+def feats(items, cls="grid3"):
+    return f'<div class="{cls}" data-stagger>' + "".join(f'<div class="feat rv"><div class="svc-ico">{ic(i)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in items) + "</div>"
+
 FAQS = [
- ("How do I get a quote?", "Use the quick enquiry form, the contact page or WhatsApp. Share your pickup city, service type and travel dates and we will reply with a clear quote."),
- ("Do you offer monthly corporate rentals?", "Yes. We set up daily, weekly and monthly plans for companies, with a dedicated account manager and consolidated billing."),
- ("Are all cars chauffeur-driven?", "Our services are chauffeur-driven. Every driver is trained, courteous and familiar with city and highway routes."),
- ("Which cities do you cover?", "We are headquartered in Mumbai and operate across major cities and Tier II and III locations. See the Our Presence page for the list."),
- ("Can I book on short notice?", "Call or message us on WhatsApp any time. Our team is available 24/7 and will confirm what we can arrange."),
+ ("How do I get a quote?", "Use the quick enquiry form, the contact page, call us or message us on WhatsApp. Share your pickup city, service type and dates and we will reply with a quote."),
+ ("What if the service fails?", "We have a full refund policy in case of service failures, and there are no charges for amendments."),
+ ("Is service available at any time?", "Yes. A 24-hour online service is maintained 365 days a year, with 24/7 access counters and instantaneous booking."),
+ ("Do your chauffeurs speak English?", "All chauffeurs are uniformed and well versed in English. Fluent English-speaking chauffeurs are also provided on request."),
+ ("Which cities do you cover?", "Our registered and corporate offices are in Mumbai and Delhi, with branches in Pune, Bangalore, Hyderabad, Chennai, Ahmedabad, Kolkata and Goa, and a network across Tier II and III cities."),
+ ("Can you book flights and hotels?", "Yes. Sapphire Travel Solution LLP, in joint venture with Trinity Rent A Car, offers air ticketing and hotel reservations across India and globally."),
 ]
 
 def fleet_home_card(f):
@@ -203,15 +224,23 @@ def fleet_full_card(f):
     msg = f"Hello Trinity Rent A Car, I would like a quote for the {f['name']} category ({f['models']})."
     return f'''<article class="fcard rv" id="{f["slug"]}" data-cat="{f["slug"]}"><div class="ph">{img(f["name"] + " car placeholder", 600, 375)}</div>
 <div class="fbody"><h3>{f["name"]}</h3><p>{f["desc"]}</p>
-<div class="chips"><span class="chip">{ic("users")}{f["seats"]}</span><span class="chip">{ic("bag")}{f["bags"]}</span><span class="chip">{ic("check")}Air-conditioned</span></div>
+<div class="chips"><span class="chip">{ic("check")}Chauffeur-driven</span><span class="chip">{ic("check")}Well maintained</span></div>
 <p class="models">{f["models"]}</p>
-<a class="btn btn-sm btn-line" href="{wa(msg)}" target="_blank" rel="noopener">{ic("wa")}Get a quote</a></div></article>'''
+<a class="btn btn-sm btn-line" href="{wa(msg.replace("&amp;", "&"))}" target="_blank" rel="noopener">{ic("wa")}Get a quote</a></div></article>'''
+
+def city_chips(cities, hq=("Mumbai", "Delhi"), link=False):
+    out = ""
+    for c in cities:
+        cl = "city hq" if c in hq else "city"
+        inner = f'{ic("pin")}{c}'
+        out += f'<a class="{cl}" href="{wa(f"Hello Trinity Rent A Car, I need a car in {c}.")}" target="_blank" rel="noopener">{inner}</a>' if link else f'<span class="{cl}">{inner}</span>'
+    return out
 
 # ---------- pages ----------
 def home():
     hero = f'''<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-in">
 <h1>Reliable journeys. Thoughtfully managed.</h1>
-<p class="lead">Corporate car rentals and chauffeur-driven travel across India.</p>
+<p class="lead">{TAG}</p>
 <div class="hero-btns"><a class="btn" href="contact.html">Request a Quote {ic("arrow")}</a><a class="btn btn-ghost" href="fleet.html">Explore Our Fleet</a></div></div></section>'''
     enq = f'''<section class="enq"><div class="wrap"><div class="enq-card rv"><div><h2>Quick Enquiry</h2><p>Get a customised quote for your travel.</p></div>
 <form class="enq-form" data-wa="Hello Trinity Rent A Car, I would like a quote." novalidate>
@@ -222,105 +251,104 @@ def home():
 <section class="strip"><div class="wrap strip-g" data-stagger>
 <div class="strip-i rv">{ic("car")}<div><b>50+ Vehicles</b><span>A diverse and well-maintained fleet</span></div></div>
 <div class="strip-i rv">{ic("calendar")}<div><b>Established 2019</b><span>Trusted travel partner for corporates</span></div></div>
-<div class="strip-i rv">{ic("headset")}<div><b>24/7 Assistance</b><span>Round-the-clock booking and support</span></div></div></div></section>'''
-    fleet = f'''<section class="sec"><div class="wrap">{sh("Our Fleet", "A carefully chosen fleet for every travel need, from business travel to executive movement.")}
+<div class="strip-i rv">{ic("headset")}<div><b>24/7 Assistance</b><span>Online service 365 days a year</span></div></div></div></section>'''
+    welcome = f'''<section class="sec"><div class="wrap split"><div class="rv rv-l"><h2>Welcome to Trinity Rent A Car</h2>
+<p>We are a leading car rental and corporate travel consultancy with our registered office in Mumbai, and presence across other metro cities and Tier II &amp; III cities. We are committed to service quality and aim to offer outstanding value for money.</p>
+<p>To us, value for money means a reliable service at a low price. Well-maintained vehicles, the warmth of personalised attention and consistency of service will keep you coming back to us.</p>
+<a class="btn btn-line btn-sm" href="about.html">About Us {ic("arrow")}</a></div>
+<div class="rounded rv rv-r zoom"><div class="ph">{img("Trinity chauffeur and car placeholder", 800, 500)}</div></div></div></section>'''
+    fleet = f'''<section class="sec sec-w"><div class="wrap">{sh("Our Fleet", "A carefully chosen fleet for every travel need, from business travel to executive movement.")}
 <div class="fleet-grid compact" data-stagger>{"".join(fleet_home_card(f) for f in FLEET[:4])}</div>
 <p style="text-align:center;margin:32px 0 0" class="rv"><a class="btn btn-line" href="fleet.html">See the full fleet {ic("arrow")}</a></p></div></section>'''
-    svc_icons = {"airport": "plane", "business": "briefcase", "rentals": "car", "coach": "bus", "tours": "sign", "events": "calendar"}
-    tiles = "".join(f'<a class="svc rv" href="services.html#{s[0]}">{ic(svc_icons[s[0]])}{s[2].replace(" & ", " &amp; ")}</a>' for s in SERVICES)
-    services = f'''<section class="sec sec-w"><div class="wrap svc-split"><div class="rv rv-l"><h2>Our Services</h2><p>End-to-end travel solutions for corporates, events and leisure, across India and select international locations.</p>
+    tiles = "".join(f'<a class="svc rv" href="services.html#{s[0]}">{ic(s[1])}{amp(s[2])}</a>' for s in SERVICES)
+    services = f'''<section class="sec"><div class="wrap svc-split"><div class="rv rv-l"><h2>Our Services &amp; Activities</h2><p>End-to-end travel solutions for corporates, events and leisure, across India and select international locations.</p>
 <a class="btn btn-line btn-sm" href="services.html">View All Services {ic("arrow")}</a></div><div class="svc-grid" data-stagger>{tiles}</div></div></section>'''
-    why_items = [("users", "Dedicated account manager", "One point of contact who knows your travel patterns and handles changes quickly."),
-                 ("card", "Consolidated billing", "A single monthly invoice for all trips, built for finance and travel desks."),
-                 ("shield", "Trained chauffeurs", "Courteous, punctual and familiar with city and highway routes."),
-                 ("car", "Well-maintained fleet", "Clean, air-conditioned vehicles serviced on schedule."),
-                 ("route", "Trip updates on WhatsApp", "Driver details and pickup confirmations sent straight to your phone."),
-                 ("headset", "24/7 support", "Reach a real person any time for changes, delays or emergencies.")]
-    why = f'''<section class="sec"><div class="wrap">{sh("Why companies choose Trinity", "Travel that runs on time, so your people can focus on the work ahead.")}
-<div class="grid3" data-stagger>{"".join(f'<div class="feat rv"><div class="svc-ico">{ic(i)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in why_items)}</div></div></section>'''
+    why = f'''<section class="sec sec-w"><div class="wrap">{sh("We are committed to you", "Customer satisfaction, services and low rates, in writing.")}
+{feats([("shield", "Full refund policy", "A full refund in case of service failures."), ("check", "No charges for amendments", "Change your plans without extra cost."),
+        ("users", "Trained, uniformed chauffeurs", "Well versed in English, equipped with mobiles and given academic training."), ("card", "No surprises or hidden costs", "Best negotiated, guaranteed low car rental rates."),
+        ("headset", "24/7 access, instant booking", "Access counters and friendly, professional staff at any hour."), ("clock", "On-time duty reporting", "Strict guidelines so your chauffeur arrives when expected.")])}</div></section>'''
     steps = [("Share your plan", "Send pickup city, service type and dates by form, call or WhatsApp."), ("Get your quote", "We reply with the right vehicle and a clear price."),
              ("Confirm the booking", "Approve the quote and receive chauffeur and vehicle details."), ("Travel with confidence", "Your chauffeur arrives on time, and our team stays on call.")]
     how = f'''<section class="sec sec-d"><div class="wrap">{sh("How it works", "Four steps from enquiry to journey.")}
 <div class="steps" data-stagger>{"".join(f'<div class="step rv"><h3>{t}</h3><p>{p}</p></div>' for t, p in steps)}</div></div></section>'''
-    stats = f'''<section class="sec sec-w"><div class="wrap stats" data-stagger>
-<div class="stat rv"><b data-count="50" data-suffix="+">0</b><span>Vehicles</span></div>
-<div class="stat rv"><b data-count="7" data-suffix="+">0</b><span>Years of service</span></div>
-<div class="stat rv"><b data-count="10" data-suffix="+">0</b><span>Cities and growing</span></div>
-<div class="stat rv"><b data-count="24" data-suffix="/7">0</b><span>Assistance</span></div></div></section>'''
+    stats = '''<section class="sec sec-w"><div class="wrap stats" data-stagger>
+<div class="stat rv"><b data-count="50" data-suffix="+">0</b><span>Cars in our fleet</span></div>
+<div class="stat rv"><b data-count="2019">0</b><span>Year established</span></div>
+<div class="stat rv"><b data-count="365">0</b><span>Days of online service a year</span></div>
+<div class="stat rv"><b data-count="24" data-suffix="/7">0</b><span>Access counters</span></div></div></section>'''
     pres = f'''<section class="sec pres"><div class="wrap pres-g"><div class="pres-img rv rv-l zoom"><div class="ph">{img("Mumbai skyline placeholder", 800, 500)}</div></div>
-<div class="rv rv-r"><h2>Our Presence</h2><p>Headquartered in Mumbai with a strong network across major cities and Tier II &amp; III locations in India.</p>
-<div class="cities">{"".join(f'<span class="city{" hq" if c == "Mumbai" else ""}">{ic("pin")}{c}</span>' for c in CITIES)}</div>
+<div class="rv rv-r"><h2>Our Presence</h2><p>Registered and corporate offices in Mumbai and Delhi, branches across metro cities, and a network covering Tier II &amp; III cities.</p>
+<div class="cities">{city_chips(CITIES)}</div>
 <a class="btn btn-ghost" href="presence.html">View Our Coverage {ic("arrow")}</a></div></div></section>'''
-    quotes = [("Punctual every time, and the billing is simple for our finance team.", "Travel desk lead", "Mid-size IT services company"),
-              ("Our visiting delegates were met at the airport and looked after throughout.", "Events manager", "Corporate events agency"),
-              ("One number to call for every city we operate in. That saves us real time.", "Admin head", "Manufacturing company")]
-    q = f'''<section class="sec"><div class="wrap">{sh("What clients say", "Feedback from teams who travel with us.")}
-<!-- PLACEHOLDER testimonials: replace with real client feedback before launch -->
-<div class="grid3" data-stagger>{"".join(f'<figure class="quote rv" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">{ic("star")*5}</div><p>{a}</p><footer><b>{b}</b>{c}</footer></figure>' for a, b, c in quotes)}</div></div></section>'''
+    mv = f'''<section class="sec"><div class="wrap">{sh("Vision &amp; Mission", "What we work towards, every day.")}
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" data-stagger>
+<div class="feat rv"><div class="svc-ico">{ic("star")}</div><h3>Our Vision</h3><p>To enhance our leadership stature, differentiate us from our competitors and bolster the cause of keeping the passenger vehicle economically viable and socially acceptable.</p></div>
+<div class="feat rv"><div class="svc-ico">{ic("shield")}</div><h3>Our Mission</h3><p>We believe it's our responsibility to live what we promote, to work for positive change and to keep the greater good at the forefront of our practices, from the rental desk to corporate leadership.</p></div></div></div></section>'''
     f = f'<section class="sec sec-w"><div class="wrap">{sh("Questions, answered", "Quick answers to what corporate travellers ask most.")}{faq(FAQS)}</div></section>'
     return page("index.html", "Trinity Rent A Car | Corporate Car Rentals & Chauffeur-Driven Travel in India",
-                "Corporate car rentals and chauffeur-driven travel across India. 50+ vehicles, 24/7 assistance, headquartered in Mumbai.",
-                hero, enq + fleet + services + why + how + stats + pres + q + f + cta())
+                "Affordable, reliable and easy-to-book car rentals and corporate travel across India. 50+ cars, 24/7 service, offices in Mumbai and Delhi.",
+                hero, enq + welcome + fleet + services + why + how + stats + pres + mv + f + cta())
 
 def about():
-    hero = hero_small("Travel partner to India's corporates", "Established in 2019, we manage the journeys so your teams can focus on what matters.", "About Us")
-    story = f'''<section class="sec"><div class="wrap split"><div class="rv rv-l"><h2>Our story</h2>
-<p>Trinity Rent A Car was established in 2019 in Mumbai with a simple promise: reliable journeys, thoughtfully managed.</p>
-<p>Today we operate a diverse, well-maintained fleet of 50+ vehicles and support corporates, event organisers and visitors across major cities and Tier II &amp; III locations.</p>
-<ul class="ticks"><li>{ic("check")}Chauffeur-driven, every trip</li><li>{ic("check")}One point of contact for every city</li><li>{ic("check")}Support round the clock</li></ul></div>
+    hero = hero_small("Corporate profile", TAG, "About Us")
+    story = f'''<section class="sec"><div class="wrap split"><div class="rv rv-l"><h2>Our company</h2>
+<p>Established in 2019, we operate a fleet of over 50 cars. All our chauffeurs are in uniform and professionally trained to provide the highest standards of service in the industry. Fluent English-speaking chauffeurs are also provided on request.</p>
+<p>Our fleet includes BMW, Audi, Mercedes, Toyota Camry, Toyota Corolla, Toyota Crysta, Dzire, Etios and coaches. Our clients include large and discerning corporate bodies, and we have integrated each element of travel under a one-stop-shop concept.</p>
+<ul class="ticks"><li>{ic("check")}Corporate tariffs designed for a long-lasting relationship</li><li>{ic("check")}24-hour online service, 365 days a year</li><li>{ic("check")}Special coordination for conferences and delegations</li></ul></div>
 <div class="rounded rv rv-r zoom"><div class="ph">{img("Trinity team placeholder", 800, 500)}</div></div></div></section>'''
-    vals = [("clock", "Punctuality", "We plan routes and buffers so you arrive when you said you would."), ("shield", "Safety", "Maintained vehicles, trained chauffeurs and live trip support."),
-            ("users", "Courtesy", "Professional, discreet service for executives and guests."), ("route", "Transparency", "Clear quotes and consolidated billing, with no surprises.")]
-    v = f'''<section class="sec sec-w"><div class="wrap">{sh("What we stand for", "Four principles behind every trip.")}
-<div class="grid4" data-stagger>{"".join(f'<div class="feat rv"><div class="svc-ico">{ic(i)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in vals)}</div></div></section>'''
-    tl = f'''<section class="sec"><div class="wrap">{sh("Our journey", "From a Mumbai start-up to a national network.")}
-<div class="timeline" data-stagger>
-<div class="tl rv"><b>2019</b><p>Trinity Rent A Car is established in Mumbai.</p></div>
-<div class="tl rv"><b>Growing network</b><p>We extend coverage to more metro cities and Tier II &amp; III locations.</p></div>
-<div class="tl rv"><b>Today</b><p>50+ vehicles and 24/7 assistance, serving corporates across India.</p></div></div></div></section>'''
-    return page("about.html", "About Us | Trinity Rent A Car", "Learn about Trinity Rent A Car, a Mumbai-headquartered corporate car rental and chauffeur-driven travel partner established in 2019.",
-                hero, story + v + tl + cta())
+    v = f'''<section class="sec sec-w"><div class="wrap">{sh("Value for money, done properly", "How we keep car rentals affordable, reliable and easy to book.")}
+{feats([("card", "Affordable", "We simplify the product, use our purchasing power and pass the benefits on to corporates as lower prices."), ("shield", "Reliable", "Well-maintained vehicles and consistency of service that keep you coming back."),
+        ("clock", "Easy to book", "24-hour online service, 365 days a year, with instantaneous booking."), ("users", "Personal", "The warmth of personalised attention, from friendly and professional staff.")], "grid4")}</div></section>'''
+    mv = f'''<section class="sec"><div class="wrap">{sh("Vision &amp; Mission", "Our guiding principles.")}
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" data-stagger>
+<div class="feat rv"><div class="svc-ico">{ic("star")}</div><h3>Vision</h3><p>To enhance our leadership stature, differentiate us from our competitors and bolster the cause of keeping the passenger vehicle economically viable and socially acceptable.</p></div>
+<div class="feat rv"><div class="svc-ico">{ic("shield")}</div><h3>Mission</h3><p>We believe it's our responsibility to live what we promote, to work for positive change and to keep the greater good in the very forefront of our practices. You'll see it at every level, from the rental desk to corporate leadership. With an internal Cultural Compass to guide us, encouraging and implementing new ideas is part of our philosophy and our culture.</p></div></div></div></section>'''
+    sap = f'''<section class="sec sec-d"><div class="wrap split"><div class="rv rv-l"><h2>In partnership with Sapphire Travel Solution LLP</h2>
+<p style="color:#c3cfe2">Sapphire Travel Solution LLP is in joint venture with Trinity Rent A Car, offering air ticketing and hotel reservations across India and globally.</p>
+<p style="color:#c3cfe2">Cars are also available on rental in the Asian and European continents, subject to availability.</p></div>
+<div class="rv rv-r">{feats([("plane", "Air ticketing", "Pan-India and global."), ("globe", "Hotel reservations", "Pan-India and global.")], "grid3")}</div></div></section>'''
+    return page("about.html", "About Us | Trinity Rent A Car", "Established in 2019, Trinity Rent A Car runs a fleet of 50+ cars with uniformed, trained chauffeurs, with offices in Mumbai and Delhi.",
+                hero, story + v + mv + sap + cta())
 
 def fleet():
-    hero = hero_small("A fleet for every journey", "From city rides to executive movement and group travel.", "Our Fleet")
+    hero = hero_small("Carefully chosen fleet", "Fleet available across different categories.", "Our Fleet")
     tabs = '<div class="tabs rv" role="group" aria-label="Filter vehicles"><button class="tab" data-filter="all" aria-pressed="true">All</button>' + "".join(
         f'<button class="tab" data-filter="{f["slug"]}" aria-pressed="false">{f["name"]}</button>' for f in FLEET) + "</div>"
     grid = f'''<section class="sec"><div class="wrap">{tabs}<div class="fleet-grid" data-stagger style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">{"".join(fleet_full_card(f) for f in FLEET)}</div>
-<p class="form-note" style="text-align:center;margin-top:24px">Vehicle models are indicative and subject to availability in your city.</p></div></section>'''
-    inc = [("shield", "Trained chauffeur", "Courteous and familiar with local routes."), ("car", "Clean and air-conditioned", "Sanitised between trips and serviced on schedule."),
-           ("route", "Trip tracking", "Pickup and driver details shared before you travel."), ("headset", "24/7 support", "A real person on call for changes and delays.")]
-    f = f'''<section class="sec sec-w"><div class="wrap">{sh("Included with every vehicle", "The basics, done properly.")}
-<div class="grid4" data-stagger>{"".join(f'<div class="feat rv"><div class="svc-ico">{ic(i)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in inc)}</div></div></section>'''
-    return page("fleet.html", "Our Fleet | Trinity Rent A Car", "Executive, Premium, Luxury, SUV & MUV and coach options for corporate and event travel across India.",
+<p class="form-note" style="text-align:center;margin-top:24px">Availability varies by city. 4-wheel drives available in the MUV / SUV range.</p></div></section>'''
+    inc = [("users", "Uniformed chauffeurs", "Professionally trained and well versed in English."), ("car", "Well-maintained vehicles", "Everything you need for a comfortable and safe ride."),
+           ("phone", "Chauffeurs with mobiles", "Easy to reach, on time at pickup."), ("headset", "24/7 support", "Online service 365 days a year.")]
+    f = f'<section class="sec sec-w"><div class="wrap">{sh("With every vehicle", "The standards behind every trip.")}{feats(inc, "grid4")}</div></section>'
+    return page("fleet.html", "Our Fleet | Trinity Rent A Car", "Mid Segment, Premium, Luxury, MUV/SUV and coach options for corporate and event travel across India.",
                 hero, grid + f + cta("Not sure which vehicle fits?", "Tell us your group size and route and we will suggest the right one."))
 
 def services():
-    hero = hero_small("Travel solutions, end to end", "For corporates, events and leisure, across India and select international locations.", "Services")
+    hero = hero_small("Services &amp; activities", TAG, "Services")
     rows = ""
-    for sid, icon, title, desc, ticks in SERVICES:
+    for n, (sid, icon, title, desc, ticks) in enumerate(SERVICES):
+        if n in (0, GROUP_SPLIT):
+            rows += f'<div class="sh left rv" style="margin:{"0" if n == 0 else "56px"} 0 0"><h2>{"Our Services" if n == 0 else "Our Activities"}</h2></div>'
         t = "".join(f"<li>{ic('check')}{x}</li>" for x in ticks)
         rows += f'''<div class="svc-row" id="{sid}"><div class="svc-media rv zoom"><div class="ph">{img(title + " placeholder", 800, 500)}</div></div>
-<div class="rv"><div class="svc-ico">{ic(icon)}</div><h2>{title}</h2><p>{desc}</p><ul class="ticks">{t}</ul>
+<div class="rv"><div class="svc-ico">{ic(icon)}</div><h2>{amp(title)}</h2><p>{desc}</p><ul class="ticks">{t}</ul>
 <a class="btn btn-line btn-sm" href="{wa(f"Hello Trinity Rent A Car, I would like a quote for {title}.")}" target="_blank" rel="noopener">{ic("wa")}Enquire on WhatsApp</a></div></div>'''
     main = f'<section class="sec"><div class="wrap">{rows}</div></section>'
-    steps = [("Share your plan", "Tell us what you need."), ("Get your quote", "We reply with options."), ("Confirm", "Approve and receive details."), ("Travel", "We stay on call throughout.")]
-    how = f'''<section class="sec sec-d"><div class="wrap">{sh("How we work", "A simple process for every service.")}<div class="steps" data-stagger>{"".join(f'<div class="step rv"><h3>{t}</h3><p>{p}</p></div>' for t, p in steps)}</div></div></section>'''
-    return page("services.html", "Services | Trinity Rent A Car", "Airport transfers, business travel, car rentals, luxury coach tours, domestic and inbound tours, and conference and event travel.",
-                hero, main + how + cta())
+    sap = f'''<section class="sec sec-d"><div class="wrap"><div class="sh rv"><h2>Flights and hotels, handled</h2><p>Sapphire Travel Solution LLP, in joint venture with Trinity Rent A Car, offers air ticketing and hotel reservations across India and globally.</p></div></div></section>'''
+    return page("services.html", "Services | Trinity Rent A Car", "Airport transfers, local and outstation trips, meeting itinerary assistance, business travel, car rentals, coach tours, inbound and domestic tours, conferences and events.",
+                hero, main + sap + cta())
 
 def presence():
-    hero = hero_small("Present where you travel", "Headquartered in Mumbai with a network across major cities and Tier II &amp; III locations.", "Our Presence")
-    chips = "".join(f'<a class="city{" hq" if c == "Mumbai" else ""}" href="{wa(f"Hello Trinity Rent A Car, I need a car in {c}.")}" target="_blank" rel="noopener">{ic("pin")}{c}{" (HQ)" if c == "Mumbai" else ""}</a>' for c in CITIES)
-    main = f'''<section class="sec light"><div class="wrap split"><div class="rv rv-l"><h2>Cities we serve</h2><p>Tap a city to message us on WhatsApp. Cities beyond this list are served on request, so ask us about your route.</p>
-<div class="cities">{chips}</div></div><div class="rounded rv rv-r zoom"><div class="mapph ph">{img("Coverage map placeholder", 800, 500)}</div></div></div></section>'''
-    cov = [("globe", "Metro cities", "Daily, monthly and airport services in India's largest business hubs."), ("pin", "Tier II & III", "Local support in growing business and industrial towns."), ("route", "Outstation & intercity", "Continuous chauffeur-driven travel between cities.")]
-    c = f'''<section class="sec sec-w"><div class="wrap">{sh("Coverage at a glance", "One partner, whichever city you land in.")}
-<div class="grid3" data-stagger>{"".join(f'<div class="feat rv"><div class="svc-ico">{ic(i)}</div><h3>{t.replace(" & ", " &amp; ")}</h3><p>{p}</p></div>' for i, t, p in cov)}</div></div></section>'''
-    return page("presence.html", "Our Presence | Trinity Rent A Car", "Trinity Rent A Car operates from Mumbai across Delhi, Pune, Bengaluru, Hyderabad, Chennai, Ahmedabad, Kolkata, Goa, Kochi and more.",
+    hero = hero_small("Present where you travel", "Registered and corporate offices in Mumbai and Delhi, with a network across India.", "Our Presence")
+    main = f'''<section class="sec light"><div class="wrap split"><div class="rv rv-l"><h2>Our presence</h2><p>Tap a city to message us on WhatsApp.</p>
+<div class="cities">{city_chips(CITIES, link=True)}</div></div><div class="rounded rv rv-r zoom"><div class="mapph ph">{img("Coverage map placeholder", 800, 500)}</div></div></div></section>
+<section class="sec sec-w light"><div class="wrap">{sh("Tier II &amp; III network", "We also cover these cities, and more.")}<div class="cities rv" style="justify-content:center">{city_chips(TIER2, link=True)}<span class="city">and more</span></div></div></section>'''
+    cov = [("briefcase", "Registered &amp; corporate offices", "Mumbai and Delhi."), ("pin", "Branches", "Pune, Bangalore, Hyderabad, Chennai, Ahmedabad, Kolkata and Goa."), ("globe", "Tier II &amp; III cities", "A network across all Tier II and III cities.")]
+    c = f'<section class="sec"><div class="wrap">{sh("Coverage at a glance", "One partner, whichever city you land in.")}{feats(cov)}</div></section>'
+    return page("presence.html", "Our Presence | Trinity Rent A Car", "Trinity Rent A Car has offices in Mumbai and Delhi, branches in major cities and a network across Tier II and III cities in India.",
                 hero, main + c + cta("Need a car in another city?", "Ask us. We will confirm availability for your route."))
 
 def contact():
-    hero = hero_small("Request a quote", "Share your plan. We reply with a clear quote, usually the same day.", "Contact")
+    hero = hero_small("Contact us", TAG, "Contact")
     form = f'''<div class="panel rv rv-l"><h2 style="font-size:1.6rem">Send your enquiry</h2><p class="form-note" style="margin-top:0">Submitting opens WhatsApp with your details filled in.</p>
 <form data-wa="Hello Trinity Rent A Car, I would like a quote." novalidate><div class="form-g">
 <div class="field plain"><label class="label" for="n">Name</label><input id="n" name="name" data-label="Name" autocomplete="name" required></div>
@@ -333,15 +361,15 @@ def contact():
 <div class="field full"><label class="label" for="m">Trip details</label><textarea id="m" name="details" data-label="Details" placeholder="Route, number of passengers, vehicle preference"></textarea></div>
 <div class="full"><button class="btn btn-wa btn-wide" type="submit">{ic("wa")}Send on WhatsApp</button><p class="form-msg" role="status"></p></div></div></form></div>'''
     info = f'''<div class="rv rv-r"><ul class="info panel">
-<li><div class="svc-ico">{ic("phone")}</div><div><b>Call us</b><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a></div></li>
+<li><div class="svc-ico">{ic("pin")}</div><div><b>Registered Head &amp; Corporate Office</b><span>Trinity Rent a Car<br>{ADDRESS}</span></div></li>
+<li><div class="svc-ico">{ic("users")}</div><div><b>Contacts</b><span>Mr. Nelson Reynold Devdas &amp; Ms. Minakshi Nelson Devdas</span></div></li>
+<li><div class="svc-ico">{ic("phone")}</div><div><b>Call us</b><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a><br><a href="tel:+912231413830">{PHONE2}</a></div></li>
 <li><div class="svc-ico">{ic("wa")}</div><div><b>WhatsApp</b><a href="{wa("Hello Trinity Rent A Car, I would like a quote.")}" target="_blank" rel="noopener">Message us</a></div></li>
-<li><div class="svc-ico">{ic("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-<li><div class="svc-ico">{ic("pin")}</div><div><b>Headquarters</b><span>Mumbai, Maharashtra, India</span></div></li>
-<li><div class="svc-ico">{ic("clock")}</div><div><b>Support hours</b><span>24 hours, 7 days a week</span></div></li></ul>
+<li><div class="svc-ico">{ic("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li></ul>
 <div class="rounded zoom" style="margin-top:20px"><div class="mapph ph">{img("Map placeholder", 800, 500)}</div></div></div>'''
     main = f'''<section class="sec"><div class="wrap contact-g">{form}{info}</div></section>
 <section class="sec sec-w"><div class="wrap">{sh("Before you ask", "Common questions about booking.")}{faq(FAQS[:4])}</div></section>'''
-    return page("contact.html", "Contact & Get a Quote | Trinity Rent A Car", "Request a quote from Trinity Rent A Car by form, phone or WhatsApp. Available 24/7.", hero, main)
+    return page("contact.html", "Contact & Get a Quote | Trinity Rent A Car", "Contact Trinity Rent A Car in Mira Road, Mumbai by phone, WhatsApp or email. Online service 24 hours, 365 days a year.", hero, main)
 
 def notfound():
     hero = f'''<section class="hero hero-sm"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-in"><h1>Page not found</h1><p class="lead">The page you are looking for has moved or does not exist.</p>
