@@ -4,7 +4,7 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
 EMAIL = "trintyrac@gmail.com"
@@ -83,6 +83,18 @@ SERVICES = [
 GROUP_SPLIT = 4  # first 4 = "Our Services", the rest = "Our Activities"
 CITIES = ["Mumbai", "Delhi", "Pune", "Kolkata", "Chennai", "Bangalore", "Hyderabad", "Ahmedabad", "Goa", "Kochi"]
 TIER2 = ["Noida", "Raipur", "Indore", "Bhubaneswar", "Nagpur", "Nasik", "Kolhapur", "Aurangabad", "Surat", "Bharuch", "Baroda", "Rajkot", "Jamnagar", "Lucknow", "Varanasi", "Patna", "Guwahati", "Shimla", "Ratnagiri", "Mangalore", "Vizag", "Belgaum", "Madurai", "Pondicherry", "Rajahmundry", "Hubli", "Trivandrum", "Tirupati", "Calicut", "Coimbatore", "Jabalpur", "Dharwad", "Ranchi", "Udaipur", "Jaipur", "Jammu"]
+CITY_DETAILS = {
+    "Mumbai": ("Bandra Kurla Complex (BKC)", 35469883),
+    "Delhi": ("Aerocity &amp; Gurugram business district", 37308276),
+    "Pune": ("Hinjawadi &amp; Kharadi business districts", 1034989),
+    "Kolkata": ("Salt Lake Sector V", 36289307),
+    "Chennai": ("Old Mahabalipuram Road (OMR)", 12903051),
+    "Bangalore": ("Outer Ring Road &amp; Whitefield", 36397550),
+    "Hyderabad": ("HITEC City &amp; Gachibowli", 36926207),
+    "Ahmedabad": ("SG Highway business district", 17391304),
+    "Goa": ("Panaji commercial district", 31542728),
+    "Kochi": ("Kakkanad &amp; Infopark corridor", 33217250),
+}
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("fleet.html", "Our Fleet"), ("services.html", "Services"),
        ("presence.html", "Our Presence"), ("contact.html", "Contact")]
 
@@ -228,13 +240,18 @@ def fleet_full_card(f):
 <p class="models">{f["models"]}</p>
 <a class="btn btn-sm btn-line" href="{wa(msg.replace("&amp;", "&"))}" target="_blank" rel="noopener">{ic("wa")}Get a quote</a></div></article>'''
 
-def city_chips(cities, hq=("Mumbai", "Delhi"), link=False):
-    out = ""
+def city_cards(cities):
+    cards = []
     for c in cities:
-        cl = "city hq" if c in hq else "city"
-        inner = f'{ic("pin")}{c}'
-        out += f'<a class="{cl}" href="{wa(f"Hello Trinity Rent A Car, I need a car in {c}.")}" target="_blank" rel="noopener">{inner}</a>' if link else f'<span class="{cl}">{inner}</span>'
-    return out
+        hub, photo_id = CITY_DETAILS[c]
+        src = f"https://images.pexels.com/photos/{photo_id}/pexels-photo-{photo_id}.jpeg?auto=compress&cs=tinysrgb&w=1000"
+        cards.append(f'''<a class="city-card" href="{wa(f"Hello Trinity Rent A Car, I need a car in {c}.")}" target="_blank" rel="noopener">
+<div class="city-card-photo"><img src="{src}" alt="{c} business district (illustrative stock photo)" loading="lazy" decoding="async"></div>
+<div class="city-card-copy"><strong>{c}</strong><span>{hub}</span><em>Enquire for this city {ic("arrow")}</em></div></a>''')
+    return '<div class="city-cards">' + "".join(cards) + '</div>'
+
+def city_names(cities):
+    return '<ul class="city-name-list">' + "".join(f'<li>{c}</li>' for c in cities) + '</ul>'
 
 # ---------- pages ----------
 def home():
@@ -278,7 +295,7 @@ def home():
 <div class="stat rv"><b data-count="24" data-suffix="/7">0</b><span>Access counters</span></div></div></section>'''
     pres = f'''<section class="sec pres"><div class="wrap pres-g"><div class="pres-img rv rv-l zoom"><div class="ph">{img("Mumbai skyline placeholder", 800, 500)}</div></div>
 <div class="rv rv-r"><h2>Our Presence</h2><p>Registered and corporate offices in Mumbai and Delhi, branches across metro cities, and a network covering Tier II &amp; III cities.</p>
-<div class="cities">{city_chips(CITIES)}</div>
+{city_cards(CITIES[:6])}
 <a class="btn btn-ghost" href="presence.html">View Our Coverage {ic("arrow")}</a></div></div></section>'''
     mv = f'''<section class="sec"><div class="wrap">{sh("Vision &amp; Mission", "What we work towards, every day.")}
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" data-stagger>
@@ -339,9 +356,8 @@ def services():
 
 def presence():
     hero = hero_small("Present where you travel", "Registered and corporate offices in Mumbai and Delhi, with a network across India.", "Our Presence")
-    main = f'''<section class="sec light"><div class="wrap split"><div class="rv rv-l"><h2>Our presence</h2><p>Tap a city to message us on WhatsApp.</p>
-<div class="cities">{city_chips(CITIES, link=True)}</div></div><div class="rounded rv rv-r zoom"><div class="mapph ph">{img("Coverage map placeholder", 800, 500)}</div></div></div></section>
-<section class="sec sec-w light"><div class="wrap">{sh("Tier II &amp; III network", "We also cover these cities, and more.")}<div class="cities rv" style="justify-content:center">{city_chips(TIER2, link=True)}<span class="city">and more</span></div></div></section>'''
+    main = f'''<section class="sec light"><div class="wrap">{sh("Major city coverage", "Choose a city to enquire about chauffeur-driven travel and corporate transport.")}{city_cards(CITIES)}</div></section>
+<section class="sec sec-w light"><div class="wrap">{sh("Tier II &amp; III network", "Our wider network extends to these cities and more.")}{city_names(TIER2)}<p class="form-note" style="text-align:center;margin-top:18px">Availability is confirmed for each route when you enquire.</p></div></section>'''
     cov = [("briefcase", "Registered &amp; corporate offices", "Mumbai and Delhi."), ("pin", "Branches", "Pune, Bangalore, Hyderabad, Chennai, Ahmedabad, Kolkata and Goa."), ("globe", "Tier II &amp; III cities", "A network across all Tier II and III cities.")]
     c = f'<section class="sec"><div class="wrap">{sh("Coverage at a glance", "One partner, whichever city you land in.")}{feats(cov)}</div></section>'
     return page("presence.html", "Our Presence | Trinity Rent A Car", "Trinity Rent A Car has offices in Mumbai and Delhi, branches in major cities and a network across Tier II and III cities in India.",
