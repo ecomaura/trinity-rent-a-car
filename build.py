@@ -4,7 +4,7 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.2.0"
+VERSION = "1.2.2"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
 EMAIL = "trintyrac@gmail.com"
