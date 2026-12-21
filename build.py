@@ -95,6 +95,8 @@ CITY_DETAILS = {
     "Goa": ("Panaji commercial district", 31542728),
     "Kochi": ("Kakkanad &amp; Infopark corridor", 33217250),
 }
+# Cities with our own photos; the rest use the Pexels stock photo in CITY_DETAILS.
+CITY_PHOTOS = {c: f"assets/img/cities/{c.lower()}.jpg" for c in ["Mumbai", "Pune", "Kolkata", "Chennai"]}
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("fleet.html", "Our Fleet"), ("services.html", "Services"),
        ("presence.html", "Our Presence"), ("contact.html", "Contact")]
 
@@ -245,8 +247,11 @@ def city_cards(cities):
     for c in cities:
         hub, photo_id = CITY_DETAILS[c]
         src = f"https://images.pexels.com/photos/{photo_id}/pexels-photo-{photo_id}.jpeg?auto=compress&cs=tinysrgb&w=1000"
+        alt = f"{c} business district (illustrative stock photo)"
+        if c in CITY_PHOTOS:
+            src, alt = CITY_PHOTOS[c], f"{c} business district"
         cards.append(f'''<a class="city-card" href="{wa(f"Hello Trinity Rent A Car, I need a car in {c}.")}" target="_blank" rel="noopener">
-<div class="city-card-photo"><img src="{src}" alt="{c} business district (illustrative stock photo)" loading="lazy" decoding="async"></div>
+<div class="city-card-photo"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></div>
 <div class="city-card-copy"><strong>{c}</strong><span>{hub}</span><em>Enquire for this city {ic("arrow")}</em></div></a>''')
     return '<div class="city-cards">' + "".join(cards) + '</div>'
 
