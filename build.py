@@ -4,7 +4,7 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
 EMAIL = "trintyrac@gmail.com"
@@ -57,7 +57,8 @@ FLEET = [
  dict(slug="mid-segment", name="Mid Segment", desc="Ideal for daily travel & city rides.", models="Maruti Dzire, Toyota Etios"),
  dict(slug="premium", name="Premium", desc="Comfort and style for business travel.", models="Toyota Corolla, Toyota Camry"),
  dict(slug="luxury", name="Luxury", desc="Premium travel with best-in-class comfort.", models="Mercedes E &amp; S Class, BMW, Audi"),
- dict(slug="suv-muv", name="MUV / SUV", desc="Spacious and versatile for group travel. 4-wheel drives available.", models="Innova Deluxe, Toyota Crysta, Kia Carnival"),
+ dict(slug="muv", name="MUV", desc="Spacious and versatile for group travel.", models="Kia Carnival"),
+ dict(slug="suv", name="SUV", desc="Comfortable and capable for city and outstation travel. 4-wheel drives available.", models="Ertiga, Invicto Hybrid, Toyota Rumion, Toyota Crysta, Toyota Hycross"),
  dict(slug="coach", name="Coaches", desc="Group travel for tours, conferences and delegations.", models="Luxury coaches, subject to availability"),
 ]
 SERVICES = [
@@ -71,7 +72,7 @@ SERVICES = [
   ["Cars planned to match your itinerary", "24-hour online service, 365 days a year", "No charges for amendments"]),
  ("business", "briefcase", "Business Travel", "Corporate tariffs designed for a long-lasting relationship.",
   ["Reasonable, transparent pricing", "Prestige cars with uniformed chauffeurs", "Air tickets and hotels through Sapphire Travel Solution LLP"]),
- ("rentals", "car", "Car Rentals", "Chauffeur-driven rentals across Mid Segment, Premium, Luxury and MUV/SUV categories.",
+ ("rentals", "car", "Car Rentals", "Chauffeur-driven rentals across Mid Segment, Premium, Luxury and MUV, SUV categories.",
   ["A fleet of over 50 cars", "Cars on rental in Asia and Europe, subject to availability", "Best negotiated, competitive rental rates"]),
  ("coach", "bus", "Luxury Coach Tours", "Coaches for groups, tours and delegations.",
   ["Coaches included in our fleet", "Uniformed, professionally trained chauffeurs", "Special coordination for large requirements"]),
@@ -104,7 +105,8 @@ PHOTO_IDS = {
     "mid segment car": 164634,
     "premium car": 5800943,
     "luxury car": 3024008,
-    "muv / suv car": 3024008,
+    "muv car": 3024008,
+    "suv car": 3024008,
     "coaches car": 26919330,
     "airport transfers": 26919330,
     "local trips": 164634,
@@ -280,7 +282,7 @@ def home():
 <a class="btn btn-line btn-sm" href="about.html">About Us {ic("arrow")}</a></div>
 <div class="rounded rv rv-r zoom"><div class="ph">{img("Trinity chauffeur and car placeholder", 800, 500)}</div></div></div></section>'''
     fleet = f'''<section class="sec sec-w"><div class="wrap">{sh("Our Fleet", "A carefully chosen fleet for every travel need, from business travel to executive movement.")}
-<div class="fleet-grid compact" data-stagger>{"".join(fleet_home_card(f) for f in FLEET[:4])}</div>
+<div class="fleet-grid compact" data-stagger>{"".join(fleet_home_card(f) for f in FLEET[:5])}</div>
 <p style="text-align:center;margin:32px 0 0" class="rv"><a class="btn btn-line" href="fleet.html">See the full fleet {ic("arrow")}</a></p></div></section>'''
     tiles = "".join(f'<a class="svc rv" href="services.html#{s[0]}">{ic(s[1])}{amp(s[2])}</a>' for s in SERVICES)
     services = f'''<section class="sec"><div class="wrap svc-split"><div class="rv rv-l"><h2>Our Services &amp; Activities</h2><p>End-to-end travel solutions for corporates, events and leisure, across India and select international locations.</p>
@@ -337,11 +339,11 @@ def fleet():
     tabs = '<div class="tabs rv" role="group" aria-label="Filter vehicles"><button class="tab" data-filter="all" aria-pressed="true">All</button>' + "".join(
         f'<button class="tab" data-filter="{f["slug"]}" aria-pressed="false">{f["name"]}</button>' for f in FLEET) + "</div>"
     grid = f'''<section class="sec"><div class="wrap">{tabs}<div class="fleet-grid" data-stagger style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">{"".join(fleet_full_card(f) for f in FLEET)}</div>
-<p class="form-note" style="text-align:center;margin-top:24px">Availability varies by city. 4-wheel drives available in the MUV / SUV range.</p></div></section>'''
+<p class="form-note" style="text-align:center;margin-top:24px">Availability varies by city. 4-wheel drives available in the SUV range.</p></div></section>'''
     inc = [("users", "Uniformed chauffeurs", "Professionally trained and well versed in English."), ("car", "Well-maintained vehicles", "Everything you need for a comfortable and safe ride."),
            ("phone", "Chauffeurs with mobiles", "Easy to reach, on time at pickup."), ("headset", "24/7 support", "Online service 365 days a year.")]
     f = f'<section class="sec sec-w"><div class="wrap">{sh("With every vehicle", "The standards behind every trip.")}{feats(inc, "grid4")}</div></section>'
-    return page("fleet.html", "Our Fleet | Trinity Rent A Car", "Mid Segment, Premium, Luxury, MUV/SUV and coach options for corporate and event travel across India.",
+    return page("fleet.html", "Our Fleet | Trinity Rent A Car", "Mid Segment, Premium, Luxury, MUV, SUV and coach options for corporate and event travel across India.",
                 hero, grid + f + cta("Not sure which vehicle fits?", "Tell us your group size and route and we will suggest the right one."))
 
 def services():
