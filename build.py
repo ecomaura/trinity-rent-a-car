@@ -72,7 +72,7 @@ SERVICES = [
  ("business", "briefcase", "Business Travel", "Corporate tariffs designed for a long-lasting relationship.",
   ["Reasonable, transparent pricing", "Prestige cars with uniformed chauffeurs", "Air tickets and hotels through Sapphire Travel Solution LLP"]),
  ("rentals", "car", "Car Rentals", "Chauffeur-driven rentals across Mid Segment, Premium, Luxury and MUV/SUV categories.",
-  ["A fleet of over 50 cars", "Cars on rental in Asia and Europe, subject to availability", "Best negotiated, guaranteed low rental rates"]),
+  ["A fleet of over 50 cars", "Cars on rental in Asia and Europe, subject to availability", "Best negotiated, competitive rental rates"]),
  ("coach", "bus", "Luxury Coach Tours", "Coaches for groups, tours and delegations.",
   ["Coaches included in our fleet", "Uniformed, professionally trained chauffeurs", "Special coordination for large requirements"]),
  ("tours", "sign", "Domestic & Inbound Tours", "Ground transport for visitors and teams travelling across India.",
@@ -223,7 +223,7 @@ def feats(items, cls="grid3"):
 
 FAQS = [
  ("How do I get a quote?", "Use the quick enquiry form, the contact page, call us or message us on WhatsApp. Share your pickup city, service type and dates and we will reply with a quote."),
- ("What if the service fails?", "We have a full refund policy in case of service failures, and there are no charges for amendments."),
+ ("What if I need to cancel?", "Full advance refundable in case of a day prior cancellation. There are no charges for amendments."),
  ("Is service available at any time?", "Yes. A 24-hour online service is maintained 365 days a year, with 24/7 access counters and instantaneous booking."),
  ("Do your chauffeurs speak English?", "All chauffeurs are uniformed and well versed in English. Fluent English-speaking chauffeurs are also provided on request."),
  ("Which cities do you cover?", "Our registered and corporate offices are in Mumbai and Delhi, with branches in Pune, Bangalore, Hyderabad, Chennai, Ahmedabad, Kolkata and Goa, and a network across Tier II and III cities."),
@@ -285,8 +285,8 @@ def home():
     tiles = "".join(f'<a class="svc rv" href="services.html#{s[0]}">{ic(s[1])}{amp(s[2])}</a>' for s in SERVICES)
     services = f'''<section class="sec"><div class="wrap svc-split"><div class="rv rv-l"><h2>Our Services &amp; Activities</h2><p>End-to-end travel solutions for corporates, events and leisure, across India and select international locations.</p>
 <a class="btn btn-line btn-sm" href="services.html">View All Services {ic("arrow")}</a></div><div class="svc-grid" data-stagger>{tiles}</div></div></section>'''
-    why = f'''<section class="sec sec-w"><div class="wrap">{sh("We are committed to you", "Customer satisfaction, services and low rates, in writing.")}
-{feats([("shield", "Full refund policy", "A full refund in case of service failures."), ("check", "No charges for amendments", "Change your plans without extra cost."),
+    why = f'''<section class="sec sec-w"><div class="wrap">{sh("We are committed to you", "Customer satisfaction, services and competitive rates, in writing.")}
+{feats([("shield", "Advance refund", "Full advance refundable in case of a day prior cancellation."), ("check", "No charges for amendments", "Change your plans without extra cost."),
         ("users", "Trained, uniformed chauffeurs", "Well versed in English, equipped with mobiles and given academic training."), ("card", "No surprises or hidden costs", "Best negotiated, guaranteed low car rental rates."),
         ("headset", "24/7 access, instant booking", "Access counters and friendly, professional staff at any hour."), ("clock", "On-time duty reporting", "Strict guidelines so your chauffeur arrives when expected.")])}</div></section>'''
     steps = [("Share your plan", "Send pickup city, service type and dates by form, call or WhatsApp."), ("Get your quote", "We reply with the right vehicle and a clear price."),
