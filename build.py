@@ -4,15 +4,23 @@ Bump VERSION on every release: it cache-busts the CSS, JS and logo links on all 
 import datetime
 from urllib.parse import quote
 
-VERSION = "1.2.3"
+VERSION = "1.3.0"
 WA_NUM = "917045949883"          # WhatsApp number, country code first, digits only
 PHONE_DISPLAY = "+91 70459 49883"
-EMAIL = "trintyrac@gmail.com"
+EMAILS = [
+    ("Bookings", "bookings@trinityrac.com"),
+    ("Sales", "sales@trinityrac.com"),
+    ("Accounts", "accounts@trinityrac.com"),
+    ("Complaints", "complaints@trinityrac.com"),
+    ("Nelson", "nelson@trinityrac.com"),
+]
 PHONE2 = "022-31413830"
 ADDRESS = "B-301, X-32, Mahavir Darshan Co-op. Hsg. Ltd, Shanti Park, Near Gokul Village, Mira Road (East), Thane District, Pin 401107, Maharashtra, India"
 TAG = "We make Indian car rentals affordable, reliable and easy to book."
 YEAR = datetime.date.today().year
 V = f"?v={VERSION}"
+EMAIL_LI = "".join(f'<li><a href="mailto:{e}">{e}</a></li>' for _, e in EMAILS)
+EMAIL_LINKS = "<br>".join(f'{l}: <a href="mailto:{e}">{e}</a>' for l, e in EMAILS)
 
 # ---------- icons (stroke icons; WhatsApp is the official brand glyph) ----------
 ICONS = {
@@ -166,7 +174,7 @@ def footer():
 <a class="btn btn-wa btn-sm" href="{wa("Hello Trinity Rent A Car, I would like to know more.")}" target="_blank" rel="noopener">{ic("wa")}Chat on WhatsApp</a></div>
 <div><h4>Company</h4><ul>{q}</ul></div>
 <div><h4>Services</h4><ul>{s}</ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a></li><li><a href="tel:+912231413830">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a></li><li><a href="tel:+912231413830">{PHONE2}</a></li>{EMAIL_LI}<li>{ADDRESS}</li></ul></div>
 </div>
 <div class="ftr-b"><span>© {YEAR} Trinity Rent A Car. All rights reserved.</span><span>Version {VERSION}</span></div>
 </div></footer>
@@ -388,7 +396,7 @@ def contact():
 <li><div class="svc-ico">{ic("users")}</div><div><b>Contacts</b><span>Mr. Nelson Reynold Devdas &amp; Ms. Minakshi Nelson Devdas</span></div></li>
 <li><div class="svc-ico">{ic("phone")}</div><div><b>Call us</b><a href="tel:+{WA_NUM}">{PHONE_DISPLAY}</a><br><a href="tel:+912231413830">{PHONE2}</a></div></li>
 <li><div class="svc-ico">{ic("wa")}</div><div><b>WhatsApp</b><a href="{wa("Hello Trinity Rent A Car, I would like a quote.")}" target="_blank" rel="noopener">Message us</a></div></li>
-<li><div class="svc-ico">{ic("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li></ul>
+<li><div class="svc-ico">{ic("mail")}</div><div><b>Email</b>{EMAIL_LINKS}</div></li></ul>
 <div class="rounded zoom" style="margin-top:20px"><div class="mapph ph">{img("Map placeholder", 800, 500)}</div></div></div>'''
     main = f'''<section class="sec"><div class="wrap contact-g">{form}{info}</div></section>
 <section class="sec sec-w"><div class="wrap">{sh("Before you ask", "Common questions about booking.")}{faq(FAQS[:4])}</div></section>'''
